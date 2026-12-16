@@ -1,25 +1,25 @@
 # NetBox Quick Search
 
-Plugin NetBox permettant de rechercher rapidement des adresses IP, des préfixes et des équipements depuis le tableau d'accueil.
+A NetBox plugin for quickly finding IP addresses, prefixes, and devices directly from the dashboard.
 
-## Fonctionnalités
+## Features
 
-- **Quick IP Search** : recherche par IP, DNS, description ou CIDR.
-- **Prefix Search** : recherche de préfixes avec accès direct à la Grille IP.
-- **Device Search** : recherche d'équipements par nom, numéro de série ou asset tag.
+- **Quick IP Search**: search by IP address, DNS name, description, or CIDR.
+- **Prefix Search**: search for prefixes and open their IP grid directly.
+- **Device Search**: search for devices by name, serial number, or asset tag.
 
-Les résultats apparaissent pendant la saisie et donnent accès aux fiches NetBox. La recherche respecte les permissions NetBox. Le bouton Grille IP nécessite le plugin [NetBox IPAM Grid](https://github.com/Enkre7/netbox-prefix-gridview).
+Results appear as you type and link to NetBox object details. Searches respect NetBox permissions. The **Grille IP** button requires the [NetBox IPAM Grid](https://github.com/Enkre7/netbox-prefix-gridview) plugin.
 
 ## Installation
 
-Sur une installation classique de NetBox :
+For a standard NetBox installation:
 
 ```bash
 git clone https://github.com/Enkre7/netbox-quick-search.git /opt/netbox_quick_search_source
 /opt/netbox/venv/bin/python -m pip install /opt/netbox_quick_search_source
 ```
 
-Dans `/opt/netbox/netbox/netbox/configuration.py`, ajouter le plugin à la liste existante :
+Add the plugin to the existing list in `/opt/netbox/netbox/netbox/configuration.py`:
 
 ```python
 PLUGINS = [
@@ -27,26 +27,26 @@ PLUGINS = [
 ]
 ```
 
-Conserver les autres plugins déjà configurés. Ajouter également cette ligne dans `/opt/netbox/local_requirements.txt` :
+Keep any existing plugins. Add the following line to `/opt/netbox/local_requirements.txt`:
 
 ```text
 /opt/netbox_quick_search_source
 ```
 
-Appliquer la configuration :
+Apply the configuration:
 
 ```bash
 cd /opt/netbox/netbox
 /opt/netbox/venv/bin/python manage.py check && systemctl restart netbox netbox-rq
 ```
 
-## Utilisation
+## Usage
 
-Depuis le tableau d'accueil, débloquer le dashboard et ajouter les trois widgets via **Add Widget**.
+Unlock the dashboard and add the three widgets using **Add Widget**.
 
-Le fichier [dashboard_config.py.example](dashboard_config.py.example) contient un exemple de tableau d'accueil par défaut. Adapter son contenu dans `configuration.py`. Les dashboards déjà enregistrés ne sont pas remplacés automatiquement.
+The [dashboard_config.py.example](dashboard_config.py.example) file provides a sample default dashboard. Adapt its contents in `configuration.py`. Existing saved dashboards are not replaced automatically.
 
-## Mise à jour
+## Updating
 
 ```bash
 git -C /opt/netbox_quick_search_source pull --ff-only
