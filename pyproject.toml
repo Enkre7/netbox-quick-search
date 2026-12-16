@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-quick-search"
+version = "0.1.6"
+description = "IP, prefix and device search widgets for NetBox"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["netbox_quick_search*"]
+
+[tool.setuptools.package-data]
+netbox_quick_search = ["templates/netbox_quick_search/*.html"]

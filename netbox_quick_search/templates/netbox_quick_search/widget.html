@@ -1,0 +1,19 @@
+<div class="quick-search-widget">
+  <form method="get" action="{{ search_url }}"
+        hx-get="{{ search_url }}"
+        hx-trigger="input delay:400ms, submit"
+        hx-target="#qs-results-{{ widget_id }}"
+        hx-swap="innerHTML" hx-sync="this:replace">
+    <div class="d-flex gap-2 align-items-center mb-1">
+      <div class="input-group flex-nowrap">
+        <input type="search" name="q" class="form-control"
+               placeholder="{{ placeholder }}" aria-label="{{ placeholder }}"
+               autocomplete="off" maxlength="128">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+      </div>
+    </div>
+  </form>
+  <div id="qs-results-{{ widget_id }}" aria-live="polite" aria-atomic="true">
+    <p class="text-muted mb-0">Enter at least 2 characters to search.</p>
+  </div>
+</div>

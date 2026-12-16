@@ -1,0 +1,37 @@
+{% if message %}
+  <p class="text-muted mb-0">{{ message }}</p>
+{% else %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+    <span class="text-muted">
+      {% if has_more %}
+        Showing first {{ limit }} results (more available).
+      {% else %}
+        {{ rows|length }} result{{ rows|length|pluralize }}
+      {% endif %}
+    </span>
+    {% if list_url %}<a href="{{ list_url }}">Open full results in NetBox</a>{% endif %}
+  </div>
+  {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0">
+        <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td><a href="{{ row.url }}">{{ row.label }}</a></td>
+              {% for cell in row.cells %}<td>{{ cell|default:"—" }}</td>{% endfor %}
+              {% if row.grid_url %}
+                <td class="text-nowrap">
+                  <a href="{{ row.grid_url }}" class="btn btn-sm btn-primary"
+                     aria-label="Grille IP: {{ row.label }}">
+                    <i class="mdi mdi-view-grid-outline" aria-hidden="true"></i> Grille IP
+                  </a>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+{% endif %}
